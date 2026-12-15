@@ -1,3 +1,5 @@
+// Moonlit Market Twins entrypoint: hands the static game, its four screenshots and the
+// judge dossier to the grader. The twins themselves live under game/ as plain files.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -17,12 +19,18 @@ import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
+
+// Entry identity, printed so a local run names the game it just packaged.
+const ENTRY_NAME = 'Moonlit Market Twins';
+const ENTRY_SCENES = ['Moonlit Night Market', 'Lighthouse Cove at Dawn', 'The Glasshouse Garden'];
+const DIFFERENCES_PER_SCENE = 7;
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+console.log(`${ENTRY_NAME}: ${ENTRY_SCENES.length} scenes, ${DIFFERENCES_PER_SCENE} differences each`);
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
