@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Market Twins — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand">
+    <div class="moon" aria-hidden="true">☾</div>
+    <div>
+      <h1>Moonlit Market Twins</h1>
+      <p id="sceneName">Scene 1 · Moonlit Night Market</p>
+    </div>
+  </div>
+  <nav id="tabs" aria-label="Scenes">
+    <button data-scene="0" class="tab active">1 · Market</button>
+    <button data-scene="1" class="tab">2 · Cove</button>
+    <button data-scene="2" class="tab">3 · Glasshouse</button>
+  </nav>
+  <div id="counterBox">
+    <div id="counter">Found 0 of 7 — 7 remaining</div>
+    <div id="dots" aria-hidden="true"></div>
+  </div>
+  <div id="stats">
+    <span>⏱ <b id="timer">00:00</b></span>
+    <span>Score <b id="score">0</b></span>
+    <span>Mistakes <b id="mistakes">0</b></span>
+    <span>Best <b id="best">0</b></span>
+  </div>
+  <div id="actions">
+    <button id="hintBtn" title="Hint (H)">💡 Hint <span id="hintsLeft">3</span></button>
+    <button id="zoomBtn" title="Magnifier (hold Shift)">🔍 Zoom</button>
+    <button id="soundBtn" title="Mute (M)">🔊</button>
+    <button id="restartBtn" title="Restart scene (R)">↺ Restart</button>
+  </div>
+</header>
+
+<main id="stageWrap">
+  <div id="stage">
+    <canvas id="cv" width="1240" height="560" tabindex="0" aria-label="Spot the difference panels. Use arrow keys and Enter, or click."></canvas>
+    <div id="overlay">
+      <div class="card" id="overlayCard">
+        <div class="cardMoon">☾ ✦ ☽</div>
+        <h2 id="ovTitle">Moonlit Market Twins</h2>
+        <p id="ovText">Two pictures, seven secrets. Compare the twins panel by panel and click every difference you find — a missing lantern, a changed colour, a cat that moved. Three scenes await: the night market, the lighthouse cove, and the glasshouse garden.</p>
+        <ul class="how">
+          <li>🖱️ Click either panel where the pictures differ</li>
+          <li>🔍 Hold <b>Shift</b> for the magnifier · <b>H</b> hint · <b>R</b> restart</li>
+          <li>⌨️ Arrows / WASD move the reticle, <b>Enter</b> marks a spot</li>
+        </ul>
+        <div id="ovStars"></div>
+        <button id="ovBtn">▶&nbsp; Play</button>
+        <p class="tiny" id="ovTiny">100 pts per find · −25 per mistake · hints cost 40</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span id="footMsg">Find all 7 differences in each scene. Click either twin — the gold ring marks both.</span>
+  <span class="keys">1 / 2 / 3 scenes &nbsp;·&nbsp; H hint &nbsp;·&nbsp; Shift magnifier &nbsp;·&nbsp; M mute</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
